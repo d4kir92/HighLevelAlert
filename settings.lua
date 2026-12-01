@@ -106,9 +106,9 @@ function HighLevelAlert:InitSettings()
 		["name"] = "HighLevelAlert",
 		["icon"] = HighLevelAlert:GetAddonIcon(),
 		["dbtab"] = HLATAB,
-		["vTT"] = {{format("|T%s:16:16:0:0|t HighLevelAlert", HighLevelAlert:GetAddonIcon()),"v" .. HighLevelAlert:GetVersion()}, {HighLevelAlert:Trans("LID_LEFTCLICK"), HighLevelAlert:Trans("LID_OPENSETTINGS")}, {HighLevelAlert:Trans("LID_RIGHTCLICK"), "Unlock/lock Text"}, {HighLevelAlert:Trans("LID_SHIFTRIGHTCLICK"), HighLevelAlert:Trans("LID_HIDEMINIMAPBUTTON")}},
-		["funcL"] = function() HighLevelAlert:ToggleSettings() end,
-		["funcR"] = function() HighLevelAlert:ToggleFrame() end,
+		["vTT"] = {{format("|T%s:16:16:0:0|t HighLevelAlert", HighLevelAlert:GetAddonIcon()),"v" .. HighLevelAlert:GetVersion()}, {HighLevelAlert:Trans("LID_LEFTCLICK"), "Unlock/lock Text"}, {HighLevelAlert:Trans("LID_RIGHTCLICK"), HighLevelAlert:Trans("LID_OPENSETTINGS")}, {HighLevelAlert:Trans("LID_SHIFTRIGHTCLICK"), HighLevelAlert:Trans("LID_HIDEMINIMAPBUTTON")}},
+		["funcL"] = function() HighLevelAlert:ToggleFrame() end,
+		["funcR"] = function() HighLevelAlert:ToggleSettings() end,
 		["funcSR"] = function()
 			HighLevelAlert:SV(HLATAB, "MMBTN", false)
 			HighLevelAlert:MSG("Minimap Button is now hidden.")
