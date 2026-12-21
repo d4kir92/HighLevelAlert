@@ -87,6 +87,7 @@ function HighLevelAlert:InitSettings()
 
 	hlaset:SuspendLayout()
 	hlaset:AddSearch()
+	hlaset:AddDiscordFooter("https://discord.gg/xncuPV4P")
 	AddCategory("GENERAL")
 	AddCheckbox("MMBTN", HighLevelAlert:GetWoWBuild() ~= "RETAIL", function(value)
 		if value then
