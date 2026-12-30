@@ -79,7 +79,11 @@ function HighLevelAlert:InitSettings()
 	HighLevelAlert:SetVersion()
 	HighLevelAlert:InitLanguage({
 		["getDB"] = function() return HLATAB end,
-		["key"] = "LANGUAGE"
+		["key"] = "LANGUAGE",
+		["onChange"] = function()
+			HighLevelAlert:UpdateFont()
+			HighLevelAlert:UpdateText()
+		end
 	})
 
 	HighLevelAlert:InitAddonDesign({
@@ -124,7 +128,7 @@ function HighLevelAlert:InitSettings()
 	hlaset:AddDiscordFooter("https://discord.gg/xncuPV4P")
 
 	AddCategory("WARNINGS", 1, "Interface\\Icons\\Ability_Warrior_BattleShout", "LID_NAV_ALERTS")
-	AddCheckbox("SHOWWARNINGFORPLAYERS", true)
+	AddCheckbox("SHOWWARNINGFORPLAYERS", true, function() HighLevelAlert:RescanNamePlates() end)
 
 	AddCategory("TEXT", 1, "Interface\\Icons\\INV_Misc_Note_01", "LID_NAV_DISPLAY")
 	local showTextCb = AddCheckbox("SHOWTEXT", true, function() HighLevelAlert:UpdateText() end)
@@ -151,12 +155,12 @@ function HighLevelAlert:InitSettings()
 		["icon"] = HighLevelAlert:GetAddonIcon(),
 		["dbtab"] = HLATAB,
 		["addoncompEnabled"] = HighLevelAlert:GV(HLATAB, "ADDONCOMPARTMENT", true),
-		["vTT"] = {{format("|T%s:16:16:0:0|t HighLevelAlert", HighLevelAlert:GetAddonIcon()), "v" .. HighLevelAlert:GetVersion()}, {HighLevelAlert:Trans("LID_LEFTCLICK"), "Unlock/lock Text"}, {HighLevelAlert:Trans("LID_RIGHTCLICK"), HighLevelAlert:Trans("LID_OPENSETTINGS")}, {HighLevelAlert:Trans("LID_SHIFTRIGHTCLICK"), HighLevelAlert:Trans("LID_HIDEMINIMAPBUTTON")}},
+		["vTT"] = {{format("|T%s:16:16:0:0|t HighLevelAlert", HighLevelAlert:GetAddonIcon()), "v" .. HighLevelAlert:GetVersion()}, {HighLevelAlert:Trans("LID_LEFTCLICK"), HighLevelAlert:Trans("LID_UNLOCKLOCKTEXT")}, {HighLevelAlert:Trans("LID_RIGHTCLICK"), HighLevelAlert:Trans("LID_OPENSETTINGS")}, {HighLevelAlert:Trans("LID_SHIFTRIGHTCLICK"), HighLevelAlert:Trans("LID_HIDEMINIMAPBUTTON")}},
 		["funcL"] = function() HighLevelAlert:ToggleFrame() end,
 		["funcR"] = function() HighLevelAlert:ToggleSettings() end,
 		["funcSR"] = function()
 			HighLevelAlert:SV(HLATAB, "MMBTN", false)
-			HighLevelAlert:MSG("Minimap Button is now hidden.")
+			HighLevelAlert:MSG(HighLevelAlert:Trans("LID_MMBTNHIDDEN"))
 			HighLevelAlert:HideMMBtn("HighLevelAlert")
 			if hlaset and hlaset.SyncMMBtn then hlaset:SyncMMBtn("HighLevelAlert", false) end
 		end,
