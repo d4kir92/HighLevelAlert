@@ -36,10 +36,14 @@ libs\D4Lib\D4Lib.xml
 locale\enUS.lua
 locale\deDE.lua
 locale\esES.lua
+locale\esMX.lua
 locale\frFR.lua
+locale\itIT.lua
 locale\koKR.lua
+locale\ptBR.lua
 locale\ruRU.lua
 locale\zhCN.lua
+locale\zhTW.lua
 
 settings.lua
 core.lua
